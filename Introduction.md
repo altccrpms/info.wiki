@@ -1,0 +1,1 @@
+AltCCRPMS is an attempt to provide rpms based on the Fedora project that are compiled with alternate C/C++/Fortran compilers and are suitable for parallel installation on Enterprise Linux and Fedora based distributions.
