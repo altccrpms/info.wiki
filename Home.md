@@ -19,3 +19,5 @@ Packages are installed into the following layout:
 ## Module files
 
 %package%-%compiler%/%version%-%arch%
+
+[[Packaging Notes]]
