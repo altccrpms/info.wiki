@@ -1,0 +1,63 @@
+## Typical modifications.
+
+* Added to top.  Change _cc_name as needed.
+<pre>
+# AltCCRPMS
+%global _prefix /opt/%{name}/%{version}
+%global _sysconfdir %{_prefix}/etc
+
+%global _cc_name intel
+%global _cc_name_suffix -%{_cc_name}
+
+#We don't want to be beholden to the proprietary libraries
+%global    _use_internal_dependency_generator 0
+%global    __find_requires %{nil}
+
+# Non gcc compilers don't generate build ids
+%undefine _missing_build_ids_terminate_build
+</pre>
+
+* Add version without .'s and cc suffix to Name:
+    Name: hdf5189%{?_cc_name_suffix}
+
+* Drop BR on gcc-gfortan, add:
+    # AltCCRPMS
+    Requires:      environment-modules
+
+* Setup macro needs short name-version:
+    %setup -q -n hdf5-%{version}
+
+* Export new compiler and flags:
+<pre>
+export CC=icc
+export CXX=icpc
+export F9X=ifort
+export CFLAGS="-O3 -axSSE2,SSE4.1,SSE4.2"
+export CXXFLAGS="$CFLAGS"
+export FFLAGS="$CFLAGS -fPIC"
+</pre>
+
+*New mpi load:
+    module load mpi/$mpi%{?_cc_name_suffix}
+
+## Module Files
+* Add source
+    Source2: hdf5.module.in
+* In %install:
+<pre>
+# AltCCRPMS
+# Make the environment-modules file
+mkdir -p %{buildroot}/etc/modulefiles/hdf5%{?_cc_name_suffix}
+# Since we're doing our own substitution here, use our own definitions.
+sed -e 's#@PREFIX@#'%{_prefix}'#' -e 's#@LIB@#%{_lib}#'  < %SOURCE2 > %{buildroot}/etc/modulefi
+for mpi in %{mpi_list}
+do
+  mkdir -p %{buildroot}/etc/modulefiles/hdf5%{?_cc_name_suffix}-${mpi}
+  sed -e 's#@PREFIX@#'%{_prefix}/$mpi'#' -e 's#@LIB@#%{_lib}#'  < %SOURCE2 > %{buildroot}/etc/m
+done
+</pre>
+
+* %files:
+    /etc/modulefiles/hdf5%{?_cc_name_suffix}/%{version}-%{_arch}
+
+    /etc/modulefiles/hdf5%{?_cc_name_suffix}-openmpi/%{version}-%{_arch}
