@@ -5,14 +5,17 @@
 # AltCCRPMS
 %global _prefix /opt/%{name}/%{version}
 %global _sysconfdir %{_prefix}/etc
-
+</pre>
+<pre>
 %global _cc_name intel
 %global _cc_name_suffix -%{_cc_name}
-
+</pre>
+<pre>
 #We don't want to be beholden to the proprietary libraries
 %global    _use_internal_dependency_generator 0
 %global    __find_requires %{nil}
-
+</pre>
+<pre>
 # Non gcc compilers don't generate build ids
 %undefine _missing_build_ids_terminate_build
 </pre>
