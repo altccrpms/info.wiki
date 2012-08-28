@@ -9,3 +9,13 @@ I generally setup pushing the branch to the altccrpms repos with:
 
     git remote add altccrpms https://github.com/altccrpms/%package%.git
     git push -u altccrpms %branch%
+
+## Package install layout
+
+Packages are installed into the following layout:
+
+    /opt/%package%-%compiler%/%version%/
+
+## Module files
+
+%package%-%compiler%/%version%-%arch%
