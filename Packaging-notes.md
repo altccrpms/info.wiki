@@ -21,8 +21,10 @@
     Name: hdf5189%{?_cc_name_suffix}
 
 * Drop BR on gcc-gfortan, add:
-    # AltCCRPMS
-    Requires:      environment-modules
+<pre>
+# AltCCRPMS
+Requires:      environment-modules
+</pre>
 
 * Setup macro needs short name-version:
     %setup -q -n hdf5-%{version}
