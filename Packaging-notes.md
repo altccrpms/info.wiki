@@ -5,6 +5,9 @@
 # AltCCRPMS
 %global _prefix /opt/%{name}/%{version}
 %global _sysconfdir %{_prefix}/etc
+%global _defaultdocdir %{_prefix}/share/doc
+%global _infodir %{_prefix}/share/info
+%global _mandir %{_prefix}/share/man
 </pre>
 <pre>
 %global _cc_name intel
