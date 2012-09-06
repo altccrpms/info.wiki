@@ -22,9 +22,11 @@
 # Non gcc compilers don't generate build ids
 %undefine _missing_build_ids_terminate_build
 </pre>
-
+<pre>
+%global shortname hdf5
+</pre>
 * Add version without .'s and cc suffix to Name:
-    Name: hdf5189%{?_cc_name_suffix}
+    Name: %{shortname}189%{?_cc_name_suffix}
 
 * Drop BR on gcc-gfortan, add:
 <pre>
@@ -33,7 +35,7 @@ Requires:      environment-modules
 </pre>
 
 * Setup macro needs short name-version:
-    %setup -q -n hdf5-%{version}
+    %setup -q -n %{shortname}-%{version}
 
 * Export new compiler and flags:
 <pre>
@@ -50,22 +52,22 @@ export FFLAGS="$CFLAGS -fPIC"
 
 ## Module Files
 * Add source
-    Source2: hdf5.module.in
+    Source2: %{shortname}.module.in
 * In %install:
 <pre>
 # AltCCRPMS
 # Make the environment-modules file
-mkdir -p %{buildroot}/etc/modulefiles/hdf5%{?_cc_name_suffix}
+mkdir -p %{buildroot}/etc/modulefiles/%{shortname}%{?_cc_name_suffix}
 # Since we're doing our own substitution here, use our own definitions.
 sed -e 's#@PREFIX@#'%{_prefix}'#' -e 's#@LIB@#%{_lib}#'  < %SOURCE2 > %{buildroot}/etc/modulefi
 for mpi in %{mpi_list}
 do
-  mkdir -p %{buildroot}/etc/modulefiles/hdf5%{?_cc_name_suffix}-${mpi}
+  mkdir -p %{buildroot}/etc/modulefiles/%{shortname}%{?_cc_name_suffix}-${mpi}
   sed -e 's#@PREFIX@#'%{_prefix}/$mpi'#' -e 's#@LIB@#%{_lib}#'  < %SOURCE2 > %{buildroot}/etc/m
 done
 </pre>
 
 * %files:
-    /etc/modulefiles/hdf5%{?_cc_name_suffix}/%{version}-%{_arch}
+    /etc/modulefiles/%{shortname}%{?_cc_name_suffix}/%{version}-%{_arch}
 
-    /etc/modulefiles/hdf5%{?_cc_name_suffix}-openmpi/%{version}-%{_arch}
+    /etc/modulefiles/%{shortname}%{?_cc_name_suffix}-openmpi/%{version}-%{_arch}
