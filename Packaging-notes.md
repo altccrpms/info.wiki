@@ -59,11 +59,13 @@ export FFLAGS="$CFLAGS -fPIC"
 # Make the environment-modules file
 mkdir -p %{buildroot}/etc/modulefiles/%{shortname}%{?_cc_name_suffix}
 # Since we're doing our own substitution here, use our own definitions.
-sed -e 's#@PREFIX@#'%{_prefix}'#' -e 's#@LIB@#%{_lib}#' < %SOURCE2 > %{buildroot}/etc/modulefiles/%{shortname}%{?_cc_name_suffix}/%{version}-%{_arch}
+sed -e 's#@PREFIX@#'%{_prefix}'#' -e 's#@LIB@#%{_lib}#' -e 's#@ARCH@#%{_arch}#' -e 's#@CC@#%{_cc_name}#' \
+    &lt; %SOURCE2 &gt; %{buildroot}/etc/modulefiles/%{shortname}%{?_cc_name_suffix}/%{version}-%{_arch}
 for mpi in %{mpi_list}
 do
   mkdir -p %{buildroot}/etc/modulefiles/%{shortname}-${mpi}%{?_cc_name_suffix}
-  sed -e 's#@PREFIX@#'%{_prefix}'#' -e 's#@LIB@#%{_lib}#' -e 's#@MPI@#'$mpi'#' -e 's#@ARCH@#%{_arch}#' -e 's#@CC@#%{_cc_name}#' < %SOURCE3 > %{buildroot}/etc/modulefiles/%{shortname}-${mpi}%{?_cc_name_suffix}/%{version}-%{_arch}
+  sed -e 's#@PREFIX@#'%{_prefix}'#' -e 's#@LIB@#%{_lib}#' -e 's#@ARCH@#%{_arch}#' -e 's#@CC@#%{_cc_name}#'  -e 's#@MPI@#'$mpi'#' \
+      &lt; %SOURCE3 &gt; %{buildroot}/etc/modulefiles/%{shortname}-${mpi}%{?_cc_name_suffix}/%{version}-%{_arch}
 done
 </pre>
 
