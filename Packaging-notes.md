@@ -53,7 +53,10 @@ export FFLAGS="$CFLAGS -fPIC"
 
 ## Module Files
 * Add source
-    Source2: %{shortname}.module.in
+<pre>
+Source2:    %{shortname}.module.in
+Source3:    %{shortname}-mpi.module.in
+</pre>
 * In %install:
 <pre>
 # AltCCRPMS
