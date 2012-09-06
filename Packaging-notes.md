@@ -68,6 +68,7 @@ done
 </pre>
 
 * %files:
-    /etc/modulefiles/%{shortname}%{?_cc_name_suffix}/%{version}-%{_arch}
-
-    /etc/modulefiles/%{shortname}%{?_cc_name_suffix}-openmpi/%{version}-%{_arch}
+<pre>
+/etc/modulefiles/%{shortname}%{?_cc_name_suffix}/%{version}-%{_arch}
+/etc/modulefiles/%{shortname}%{?_cc_name_suffix}-openmpi/%{version}-%{_arch}
+</pre>
