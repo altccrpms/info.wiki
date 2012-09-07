@@ -7,7 +7,7 @@ Each package has it's own repository.  In general each package is branched from 
 
 I generally setup pushing the branch to the altccrpms repos with:
 
-    git remote add altccrpms https://github.com/altccrpms/%package%.git
+    git remote add altccrpms git@github.com:altccrpms/%package%.git
     git push -u altccrpms %branch%
 
 ## Package install layout
