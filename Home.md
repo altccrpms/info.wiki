@@ -17,8 +17,8 @@ Packages are installed into the following layout:
     /opt/%package%-%compiler%/%version%/
 
 ## Module files
-
+<pre>
 %package%/%compiler%/%version%-%arch%
 %pacakge%/%mpi%-%compiler%/%version%-%arch%
-
+</pre>
 [[Packaging Notes]]
