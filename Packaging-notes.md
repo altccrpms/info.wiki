@@ -76,6 +76,6 @@ done
 * %files:
 <pre>
 /etc/modulefiles/%{shortname}/%{_cc_name}/%{version}-%{_arch}
-/etc/modulefiles/%{shortname}/%{_cc_name}-mpich2/%{version}-%{_arch}
-/etc/modulefiles/%{shortname}/%{_cc_name}-openmpi/%{version}-%{_arch}
+/etc/modulefiles/%{shortname}/mpich2-%{_cc_name}/%{version}-%{_arch}
+/etc/modulefiles/%{shortname}/openmpi-%{_cc_name}/%{version}-%{_arch}
 </pre>
