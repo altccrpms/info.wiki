@@ -31,9 +31,9 @@
 * Drop BR on gcc-gfortan, add:
 <pre>
 # AltCCRPMS
-Requires:      environment-modules
-Provides:      %{shortname}%{?_cc_name_suffix} = %{version}-%{release}
-Provides:      %{shortname}%{?_cc_name_suffix}%{?_isa} = %{version}-%{release}
+Requires:       environment-modules
+Provides:       %{shortname}%{?_cc_name_suffix} = %{version}-%{release}
+Provides:       %{shortname}%{?_cc_name_suffix}%{?_isa} = %{version}-%{release}
 </pre>
 
 * Setup macro needs short name-version:
