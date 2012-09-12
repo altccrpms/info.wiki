@@ -62,21 +62,21 @@ Source3:    %{shortname}-mpi.module.in
 <pre>
 # AltCCRPMS
 # Make the environment-modules file
-mkdir -p %{buildroot}/etc/modulefiles/%{shortname}/%{_cc_name}
+mkdir -p %{buildroot}/etc/modulefiles/%{shortname}/%{_cc_name}/%{version}
 # Since we're doing our own substitution here, use our own definitions.
 sed -e 's#@PREFIX@#'%{_prefix}'#' -e 's#@LIB@#%{_lib}#' -e 's#@ARCH@#%{_arch}#' -e 's#@CC@#%{_cc_name}#' \
-    &lt; %SOURCE2 &gt; %{buildroot}/etc/modulefiles/%{shortname}/%{_cc_name}/%{version}-%{_arch}
+    &lt; %SOURCE2 &gt; %{buildroot}/etc/modulefiles/%{shortname}/%{_cc_name}/%{version}/%{_arch}
 for mpi in %{mpi_list}
 do
-  mkdir -p %{buildroot}/etc/modulefiles/%{shortname}/${mpi}-%{_cc_name}
+  mkdir -p %{buildroot}/etc/modulefiles/%{shortname}/${mpi}-%{_cc_name}/%{version}
   sed -e 's#@PREFIX@#'%{_prefix}'#' -e 's#@LIB@#%{_lib}#' -e 's#@ARCH@#%{_arch}#' -e 's#@CC@#%{_cc_name}#'  -e 's#@MPI@#'$mpi'#' \
-      &lt; %SOURCE3 &gt; %{buildroot}/etc/modulefiles/%{shortname}/${mpi}-%{_cc_name}/%{version}-%{_arch}
+      &lt; %SOURCE3 &gt; %{buildroot}/etc/modulefiles/%{shortname}/${mpi}-%{_cc_name}/%{version}/%{_arch}
 done
 </pre>
 
 * %files:
 <pre>
-/etc/modulefiles/%{shortname}/%{_cc_name}/%{version}-%{_arch}
-/etc/modulefiles/%{shortname}/mpich2-%{_cc_name}/%{version}-%{_arch}
-/etc/modulefiles/%{shortname}/openmpi-%{_cc_name}/%{version}-%{_arch}
+/etc/modulefiles/%{shortname}/%{_cc_name}/
+/etc/modulefiles/%{shortname}/mpich2-%{_cc_name}/
+/etc/modulefiles/%{shortname}/openmpi-%{_cc_name}/
 </pre>
