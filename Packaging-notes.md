@@ -10,15 +10,18 @@ fedpkg prep
 * Added to top.  Change _cc_name as needed.
 <pre>
 # AltCCRPMS
-%global _prefix /opt/%{name}/%{version}
-%global _sysconfdir %{_prefix}/etc
-%global _defaultdocdir %{_prefix}/share/doc
-%global _infodir %{_prefix}/share/info
-%global _mandir %{_prefix}/share/man
+%global shortname hdf5
 </pre>
 <pre>
 %global _cc_name intel
 %global _cc_name_suffix -%{_cc_name}
+</pre>
+<pre>
+%global _prefix /opt/%{shortname}-%{_cc_name}/%{version}
+%global _sysconfdir %{_prefix}/etc
+%global _defaultdocdir %{_prefix}/share/doc
+%global _infodir %{_prefix}/share/info
+%global _mandir %{_prefix}/share/man
 </pre>
 <pre>
 #We don't want to be beholden to the proprietary libraries
@@ -28,9 +31,6 @@ fedpkg prep
 <pre>
 # Non gcc compilers don't generate build ids
 %undefine _missing_build_ids_terminate_build
-</pre>
-<pre>
-%global shortname hdf5
 </pre>
 * Add version without .'s and cc suffix to Name:
     Name: %{shortname}189%{?_cc_name_suffix}
