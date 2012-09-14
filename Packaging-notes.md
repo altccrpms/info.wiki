@@ -1,3 +1,10 @@
+## Starting with Fedora package
+Generally start with Fedora package:
+<pre>
+fedpkg clone %package%
+cd %package%
+fedpkg prep
+</pre>
 ## Typical modifications.
 
 * Added to top.  Change _cc_name as needed.
