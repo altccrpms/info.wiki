@@ -34,4 +34,24 @@ but the module name will be:
 
 This is currently done to avoid having to use -n to specify the full name of sub-packages, but could be done in the future if desired.  I am following the "%mpi%-%compiler%" convention for the virtual provides and requires though (e.g. netcdf-openmpi-intel).
 
-[[Packaging Notes]]
+## [[Packaging Notes]]
+Notes on changes need to spec files for AltCCRPMs.
+
+## Building
+We assume that the compiler environment is already set up.  You probably want the standard Fedora build environment by installing "fedora-packager". 
+* You can checkout each repository:
+<pre>
+git checkout git://github.com/altccrpms/openmpi.git
+</pre>
+* Download the source with either:
+<pre>
+spectool -g *spec
+</pre>
+or edit the "Name:" filed of the spec file back to normal and do:
+<pre>
+fedpkg sources
+</pre>
+* Build with fedpkg and specifying the distro, e.g.:
+<pre>
+fedpkg --dist el6 build
+</pre>
