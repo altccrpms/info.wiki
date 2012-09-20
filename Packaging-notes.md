@@ -51,9 +51,9 @@ Provides:       %{shortname}%{?_cc_name_suffix}%{?_isa} = %{version}-%{release}
 export CC=icc
 export CXX=icpc
 export F9X=ifort
-export CFLAGS="-O3 -axSSE2,SSE4.1,SSE4.2"
+export CFLAGS="-g -O3 -axSSE2,SSE4.1,SSE4.2"
 export CXXFLAGS="$CFLAGS"
-export FFLAGS="$CFLAGS -fPIC"
+export FFLAGS="$CFLAGS"
 </pre>
 
 *New mpi load:
