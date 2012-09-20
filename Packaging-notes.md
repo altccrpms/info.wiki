@@ -83,7 +83,7 @@ done
 
 * %files:
 <pre>
-/etc/modulefiles/%{shortname}/%{_cc_name}/
-/etc/modulefiles/%{shortname}/mpich2-%{_cc_name}/
-/etc/modulefiles/%{shortname}/openmpi-%{_cc_name}/
+%config(noreplace) /etc/modulefiles/%{shortname}/%{_cc_name}/
+%config(noreplace) /etc/modulefiles/%{shortname}/mpich2-%{_cc_name}/
+%config(noreplace) /etc/modulefiles/%{shortname}/openmpi-%{_cc_name}/
 </pre>
