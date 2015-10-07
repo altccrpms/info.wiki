@@ -32,8 +32,8 @@ fedpkg prep
 %undefine _missing_build_ids_terminate_build
 </pre>
 
-* Add version without .'s and cc suffix to Name:
-    Name: %{shortname}189%{?_cc_name_suffix}
+* Add version and cc suffix to Name (cannot use %version due to rpm bug): 
+    Name: %{shortname}-1.8.9%{?_cc_name_suffix}
 
 * Drop BR on gcc-gfortan, add:
 
@@ -58,8 +58,12 @@ export CXXFLAGS="$CFLAGS"
 export FFLAGS="$CFLAGS"
 </pre>
 
+NOTE - I've been moving to setting this in the compiler module
+
 *New mpi load:
     module load mpi/$mpi%{?_cc_name_suffix}
+
+* Do not use module purge, unload any loaded modules.
 
 ## Module Files
 * Add source:
@@ -90,6 +94,6 @@ done
 
 <pre>
 %config(noreplace) /etc/modulefiles/%{shortname}/%{_cc_name}/
-%config(noreplace) /etc/modulefiles/%{shortname}/mpich2-%{_cc_name}/
+%config(noreplace) /etc/modulefiles/%{shortname}/mpich-%{_cc_name}/
 %config(noreplace) /etc/modulefiles/%{shortname}/openmpi-%{_cc_name}/
 </pre>
