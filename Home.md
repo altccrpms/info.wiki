@@ -2,12 +2,8 @@
 
 AltCCRPMs is an attempt to provide rpms based on the Fedora project that are compiled with alternate C/C++/Fortran compilers and are suitable for parallel installation on Enterprise Linux and Fedora based distributions.
 
-## SRPMs
-
-A yum repository for the src.rpm files is at http://altccrpms.cora.nwra.com/SRPMS/
-
 ## Repo Layout
-Each package has it's own repository.  In general each package is branched from the main Fedora repository git://pkgs.fedoraproject.org/package.  Branches are named with %compiler%-%version%, like "intel-161".
+Each package has it's own repository.  In general each package is branched from the main Fedora repository git://pkgs.fedoraproject.org/package.  Branches are named with %compiler%-%version%, like "intel-1.10.1".
 
 I generally setup pushing the branch to the altccrpms repos with:
 
@@ -24,7 +20,7 @@ Packages are installed into the following directory structure:
 
 ## Module files
 <pre>
-%package%/%compiler%/%version%/%arch%
+%package%/%compiler%/%version%
 %pacakge%/%mpi%-%compiler%/%version%%arch%
 </pre>
 
