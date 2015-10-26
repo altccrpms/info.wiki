@@ -36,7 +36,7 @@ fedpkg prep
 %endif
 %global _sysconfdir %{_prefix}/etc
 
-#We don't want to be beholden to the proprietary libraries
+# We don't want to be beholden to the proprietary libraries
 %global    _use_internal_dependency_generator 0
 %global    __find_requires %{nil}
 
@@ -93,4 +93,22 @@ sed -e 's#@PREFIX@#'%{_prefix}'#' -e 's#@LIB@#%{_lib}#' < %SOURCE3 > %{buildroot
 %dir %{_mandir}
 %dir %{_mandir}/man1
 %{_modulefiledir}
+</pre>
+
+# MPI Packages
+The big change from Fedora is with MPI packages.  Fedora uses its own module layout for parallel building and install of MPI packages.  Instead we use a system where we either build a serial or a parallel package depending on what module files are loaded.  So we strip out all of the mpi conditionals and instead have sections like:
+
+<pre>
+%if !0%{?_with_mpi}
+# Serial build
+%configure --enable-extra-example-tests
+%else
+# MPI builds
+export CC=mpicc
+export F77=mpif90
+export FC=mpif90
+%configure \
+  --enable-parallel \
+  --enable-parallel-tests
+%endif
 </pre>
