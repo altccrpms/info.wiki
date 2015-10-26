@@ -9,20 +9,32 @@ fedpkg prep
 
 ## Typical modifications.
 
-* Added to top.  Change _cc_name as needed.
-
+* Added to top.  _mpi variables not needed for non-mpi code.
 <pre>
 # AltCCRPMS
-%global shortname hdf5
-
-%global _cc_name intel
-%global _cc_name_suffix -%{_cc_name}
-
-%global _prefix /opt/%{shortname}-%{_cc_name}/%{version}
+%global _cc_name %{getenv:COMPILER_NAME}
+%global _cc_version %{getenv:COMPILER_VERSION}
+%global _cc_name_ver %{_cc_name}-%{_cc_version}
+%global _mpi_name %{getenv:MPI_NAME}
+%if "%{_mpi_name}" == ""
+%global _with_mpi 0
+%else
+%global _with_mpi 1
+%endif
+%if 0%{?_with_mpi}
+%global _mpi_version %{getenv:MPI_VERSION}
+%global _mpi_name_ver %{_mpi_name}-%{_mpi_version}
+%global _name_suffix -%{_cc_name}-%{_mpi_name}
+%global _name_ver_suffix -%{_cc_name_ver}-%{_mpi_name_ver}
+%global _prefix /opt/%{_cc_name_ver}/%{_mpi_name_ver}/%{shortname}-%{version}
+%global _modulefiledir /opt/modulefiles/MPI/%{_cc_name}/%{_cc_version}/%{_mpi_name}/%{_mpi_version}/%{shortname}
+%else
+%global _name_suffix -%{_cc_name}
+%global _name_ver_suffix -%{_cc_name_ver}
+%global _prefix /opt/%{_cc_name_ver}/%{shortname}-%{version}
+%global _modulefiledir /opt/modulefiles/Compiler/%{_cc_name}/%{_cc_version}/%{shortname}
+%endif
 %global _sysconfdir %{_prefix}/etc
-%global _defaultdocdir %{_prefix}/share/doc
-%global _infodir %{_prefix}/share/info
-%global _mandir %{_prefix}/share/man
 
 #We don't want to be beholden to the proprietary libraries
 %global    _use_internal_dependency_generator 0
@@ -30,38 +42,27 @@ fedpkg prep
 
 # Non gcc compilers don't generate build ids
 %undefine _missing_build_ids_terminate_build
+
+%global shortname hdf5
 </pre>
 
-* Add version and cc suffix to Name (cannot use %version due to rpm bug): 
-    Name: %{shortname}-1.8.9%{?_cc_name_suffix}
+* Add version and %{_name_ver_suffix} to Name (cannot use %version due to rpm bug): 
+    Name: %{shortname}-1.8.9%{_name_ver_suffix}
 
-* Drop BR on gcc-gfortan, add:
+* Drop BR on gcc-*, add:
 
 <pre>
 # AltCCRPMS
-Requires:       environment-modules
-Provides:       %{shortname}%{?_cc_name_suffix} = %{version}-%{release}
-Provides:       %{shortname}%{?_cc_name_suffix}%{?_isa} = %{version}-%{release}
+Requires:       environment(modules)
+%if 0%{?_with_mpi}
+Requires:       %{_mpi_name}-%{_cc_name}%{?_isa}
+%endif
+Provides:       %{shortname}%{_name_suffix} = %{version}-%{release}
+Provides:       %{shortname}%{_name_suffix}%{?_isa} = %{version}-%{release}
 </pre>
 
 * Setup macro needs short name-version:
     %setup -q -n %{shortname}-%{version}
-
-* Export new compiler and flags:
-
-<pre>
-export CC=icc
-export CXX=icpc
-export F9X=ifort
-export CFLAGS="-g -O3 -axSSE2,SSE4.1,SSE4.2"
-export CXXFLAGS="$CFLAGS"
-export FFLAGS="$CFLAGS"
-</pre>
-
-NOTE - I've been moving to setting this in the compiler module
-
-*New mpi load:
-    module load mpi/$mpi%{?_cc_name_suffix}
 
 * Do not use module purge, unload any loaded modules.
 
@@ -70,7 +71,6 @@ NOTE - I've been moving to setting this in the compiler module
 
 <pre>
 Source2:    %{shortname}.module.in
-Source3:    %{shortname}-mpi.module.in
 </pre>
 
 * In %install:
@@ -78,22 +78,19 @@ Source3:    %{shortname}-mpi.module.in
 <pre>
 # AltCCRPMS
 # Make the environment-modules file
-mkdir -p %{buildroot}/etc/modulefiles/%{shortname}/%{_cc_name}/%{version}
+mkdir -p %{buildroot}%{_modulefiledir}
 # Since we're doing our own substitution here, use our own definitions.
-sed -e 's#@PREFIX@#'%{_prefix}'#' -e 's#@LIB@#%{_lib}#' -e 's#@ARCH@#%{_arch}#' -e 's#@CC@#%{_cc_name}#' \
-    &lt; %SOURCE2 &gt; %{buildroot}/etc/modulefiles/%{shortname}/%{_cc_name}/%{version}/%{_arch}
-for mpi in %{mpi_list}
-do
-  mkdir -p %{buildroot}/etc/modulefiles/%{shortname}/${mpi}-%{_cc_name}/%{version}
-  sed -e 's#@PREFIX@#'%{_prefix}'#' -e 's#@LIB@#%{_lib}#' -e 's#@ARCH@#%{_arch}#' -e 's#@CC@#%{_cc_name}#'  -e 's#@MPI@#'$mpi'#' \
-      &lt; %SOURCE3 &gt; %{buildroot}/etc/modulefiles/%{shortname}/${mpi}-%{_cc_name}/%{version}/%{_arch}
-done
+sed -e 's#@PREFIX@#'%{_prefix}'#' -e 's#@LIB@#%{_lib}#' < %SOURCE3 > %{buildroot}%{_modulefiledir}/%{version}
 </pre>
 
 * %files:
 
 <pre>
-%config(noreplace) /etc/modulefiles/%{shortname}/%{_cc_name}/
-%config(noreplace) /etc/modulefiles/%{shortname}/mpich-%{_cc_name}/
-%config(noreplace) /etc/modulefiles/%{shortname}/openmpi-%{_cc_name}/
+# Own all directory paths
+%dir %{_prefix}
+%dir %{_bindir}
+%dir %{_libdir}
+%dir %{_mandir}
+%dir %{_mandir}/man1
+%{_modulefiledir}
 </pre>
