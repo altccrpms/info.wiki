@@ -23,6 +23,15 @@ Packages are installed into the following directory structure:
 %package%/%version%
 </pre>
 
+## Environment Variables
+The following environment variables are expected to be set when compiler and MPI modules are loaded:
+<pre>
+COMPILER_NAME
+COMPILER_VERSION
+MPI_NAME
+MPI_VERSION
+</pre>
+
 ## [[Packaging Notes]]
 Notes on changes needed to spec files for AltCCRPMs.
 
