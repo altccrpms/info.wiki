@@ -36,7 +36,7 @@ MPI_VERSION
 Notes on changes needed to spec files for AltCCRPMs.
 
 ## Building
-We assume that the compiler environment is already set up.  See [[Mock Configuration]] for some details on how to do this with mock.  You probably want the standard Fedora build environment by installing "fedora-packager". 
+We assume that the compiler environment is already set up.  See [[Mock Configuration]] for some details on how to do this with mock.  You probably want the standard Fedora build environment by installing "fedora-packager".  We also use [rpm-opt-hooks](https://github.com/altccrpms/rpm-opt-hooks) to automatically generate the proper provides/requires for these packages during build.
 * You can checkout each repository:
 <pre>
 git checkout git://github.com/altccrpms/openmpi.git
