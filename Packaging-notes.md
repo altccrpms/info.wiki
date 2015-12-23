@@ -36,10 +36,6 @@ fedpkg prep
 %endif
 %global _sysconfdir %{_prefix}/etc
 
-# We don't want to be beholden to the proprietary libraries
-%global    _use_internal_dependency_generator 0
-%global    __find_requires %{nil}
-
 # Non gcc compilers don't generate build ids
 %undefine _missing_build_ids_terminate_build
 
@@ -54,11 +50,10 @@ fedpkg prep
 <pre>
 # AltCCRPMS
 Requires:       environment(modules)
-%if 0%{?_with_mpi}
-Requires:       %{_mpi_name}-%{_cc_name}%{?_isa}
-%endif
 Provides:       %{shortname}%{_name_suffix} = %{version}-%{release}
 Provides:       %{shortname}%{_name_suffix}%{?_isa} = %{version}-%{release}
+Provides:       %{shortname}%{_name_ver_suffix} = %{version}-%{release}
+Provides:       %{shortname}%{_name_ver_suffix}%{?_isa} = %{version}-%{release}
 </pre>
 
 * Setup macro needs short name-version:
