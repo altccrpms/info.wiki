@@ -75,7 +75,7 @@ Source2:    %{shortname}.module.in
 # Make the environment-modules file
 mkdir -p %{buildroot}%{_modulefiledir}
 # Since we're doing our own substitution here, use our own definitions.
-sed -e 's#@PREFIX@#'%{_prefix}'#' -e 's#@LIB@#%{_lib}#' < %SOURCE3 > %{buildroot}%{_modulefiledir}/%{version}
+sed -e 's#@PREFIX@#'%{_prefix}'#' -e 's#@LIB@#%{_lib}#' &lt; %SOURCE2 &gt; %{buildroot}%{_modulefiledir}/%{version}
 </pre>
 
 * %files:
