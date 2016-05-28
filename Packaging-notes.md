@@ -17,9 +17,10 @@ fedpkg prep
 </pre>
 This initializes the altcc macros and attempts to allow for a single spec to be used for both normal compilation and altcc builds.
  
-* Add %{?altcc_pkg_suffix} to Name, and any BuildRequires/Requires for other altcc package names. 
-    Name: %{shortname}%{?altcc_pkg_suffix}
-
+* Add %{?altcc_pkg_suffix} to Name, and any BuildRequires/Requires for other altcc package names.
+<pre>
+Name: %{shortname}%{?altcc_pkg_suffix}
+</pre>
 * Drop BR on gcc-* for non-altcc builds, if desired:
 <pre>
 %{!?altcc:BuildRequires: gcc-fortran}
