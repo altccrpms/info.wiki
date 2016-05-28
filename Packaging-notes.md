@@ -16,7 +16,6 @@ fedpkg prep
 %{?altcc_init:altcc_init -n %{shortname} -v %{ver}}
 </pre>
 This initializes the altcc macros and attempts to allow for a single spec to be used for both normal compilation and altcc builds.
- 
 * Add %{?altcc_pkg_suffix} to Name, and any BuildRequires/Requires for other altcc package names.
 <pre>
 Name: %{shortname}%{?altcc_pkg_suffix}
@@ -24,30 +23,31 @@ Name: %{shortname}%{?altcc_pkg_suffix}
 * Drop BR on gcc-* for non-altcc builds, if desired:
 <pre>
 %{!?altcc:BuildRequires: gcc-fortran}
-
+</pre>
 * To the main package that contains the environment modules, add:
 <pre>
 %?altcc_reqmodules
 %?altcc_provide
-
+</pre>
 * To each sub-package, add:
-
 <pre>
 %package devel
 {?altcc:%altcc_provide devel}
 </pre>
-
 If the package name is given with -n, use:
 <pre>
 %package -n WRF%{?altcc_pkg_suffix}
 {?altcc:%altcc_provide -n WRF}
 </pre>
-
 * Setup macro needs shortname-version:
-    %setup -q -n %{shortname}-%{version}
+<pre>
+%setup -q -n %{shortname}-%{version}
+</pre>
 As does any other use of %{name} during the %prep/%build/%install/%files sections.
-
-* Do not use module purge, unload any loaded modules.
+* Do not use module purge, unload any loaded modules.  You'll need to load the modules of any dependent altcc packages:
+<pre>
+%{?altcc:module load hdf5}
+</pre>
 
 ## Module Files
 * Add source:
@@ -62,7 +62,6 @@ Source2:    %{shortname}.module.in
 </pre>
 
 * %files:
-
 <pre>
 %{?altcc:%altcc_files %{_bindir} %{_libdir} %{_mandir} %{_mandir}/man1}
 </pre>
