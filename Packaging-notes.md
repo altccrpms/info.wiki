@@ -1,3 +1,6 @@
+## altcc-rpm-macros
+We use the [altcc-rpm-macros](https://github.com/altccrpms/altcc-rpm-macros) package to ease the task of configuring the spec files.
+
 ## Starting with Fedora package
 Generally start with Fedora package:
 
