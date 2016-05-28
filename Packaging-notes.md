@@ -9,61 +9,47 @@ fedpkg prep
 
 ## Typical modifications.
 
-* Added to top.  _mpi variables not needed for non-mpi code.
+* Added to top:
 <pre>
-# AltCCRPMS
-%global _cc_name %{getenv:COMPILER_NAME}
-%global _cc_version %{getenv:COMPILER_VERSION}
-%global _cc_name_ver %{_cc_name}-%{_cc_version}
-%global _mpi_name %{getenv:MPI_NAME}
-%if "%{_mpi_name}" == ""
-%global _with_mpi 0
-%else
-%global _with_mpi 1
-%endif
-%if 0%{?_with_mpi}
-%global _mpi_version %{getenv:MPI_VERSION}
-%global _mpi_name_ver %{_mpi_name}-%{_mpi_version}
-%global _name_suffix -%{_cc_name}-%{_mpi_name}
-%global _name_ver_suffix -%{_cc_name_ver}-%{_mpi_name_ver}
-%global _prefix /opt/%{_cc_name_ver}/%{_mpi_name_ver}/%{shortname}-%{version}
-%global _modulefiledir /opt/modulefiles/MPI/%{_cc_name}/%{_cc_version}/%{_mpi_name}/%{_mpi_version}/%{shortname}
-%else
-%global _name_suffix -%{_cc_name}
-%global _name_ver_suffix -%{_cc_name_ver}
-%global _prefix /opt/%{_cc_name_ver}/%{shortname}-%{version}
-%global _modulefiledir /opt/modulefiles/Compiler/%{_cc_name}/%{_cc_version}/%{shortname}
-%endif
-%global _sysconfdir %{_prefix}/etc
-
-# Non gcc compilers don't generate build ids
-%undefine _missing_build_ids_terminate_build
-
 %global shortname hdf5
+%global ver 1.8.17
+%{?altcc_init:altcc_init -n %{shortname} -v %{ver}}
 </pre>
+This initializes the altcc macros and attempts to allow for a single spec to be used for both normal compilation and altcc builds.
+ 
+* Add %{?altcc_pkg_suffix} to Name, and any BuildRequires/Requires for other altcc package names. 
+    Name: %{shortname}%{?altcc_pkg_suffix}
 
-* Add version and %{_name_ver_suffix} to Name (cannot use %version due to rpm bug): 
-    Name: %{shortname}-1.8.9%{_name_ver_suffix}
+* Drop BR on gcc-* for non-altcc builds, if desired:
+<pre>
+%{!?altcc:BuildRequires: gcc-fortran}
 
-* Drop BR on gcc-*, add:
+* To the main package that contains the environment modules, add:
+<pre>
+%?altcc_reqmodules
+%?altcc_provide
+
+* To each sub-package, add:
 
 <pre>
-# AltCCRPMS
-Requires:       environment(modules)
-Provides:       %{shortname}%{_name_suffix} = %{version}-%{release}
-Provides:       %{shortname}%{_name_suffix}%{?_isa} = %{version}-%{release}
-Provides:       %{shortname}%{_name_ver_suffix} = %{version}-%{release}
-Provides:       %{shortname}%{_name_ver_suffix}%{?_isa} = %{version}-%{release}
+%package devel
+{?altcc:%altcc_provide devel}
 </pre>
 
-* Setup macro needs short name-version:
+If the package name is given with -n, use:
+<pre>
+%package -n WRF%{?altcc_pkg_suffix}
+{?altcc:%altcc_provide -n WRF}
+</pre>
+
+* Setup macro needs shortname-version:
     %setup -q -n %{shortname}-%{version}
+As does any other use of %{name} during the %prep/%build/%install/%files sections.
 
 * Do not use module purge, unload any loaded modules.
 
 ## Module Files
 * Add source:
-
 <pre>
 Source2:    %{shortname}.module.in
 </pre>
@@ -71,30 +57,21 @@ Source2:    %{shortname}.module.in
 * In %install:
 
 <pre>
-# AltCCRPMS
-# Make the environment-modules file
-mkdir -p %{buildroot}%{_modulefiledir}
-# Since we're doing our own substitution here, use our own definitions.
-sed -e 's#@PREFIX@#'%{_prefix}'#' -e 's#@LIB@#%{_lib}#' &lt; %SOURCE2 &gt; %{buildroot}%{_modulefiledir}/%{version}
+%{?altcc:%altcc_writemodule %SOURCE2}
 </pre>
 
 * %files:
 
 <pre>
-# Own all directory paths
-%dir %{_prefix}
-%dir %{_bindir}
-%dir %{_libdir}
-%dir %{_mandir}
-%dir %{_mandir}/man1
-%{_modulefiledir}
+%{?altcc:%altcc_files %{_bindir} %{_libdir} %{_mandir} %{_mandir}/man1}
 </pre>
+We add an item for each different directory installed into.  Add a "-m" option to the package that contains the module file.  This is generally the main package unless there is a -libs sub-package.
 
 # MPI Packages
 The big change from Fedora is with MPI packages.  Fedora uses its own module layout for parallel building and install of MPI packages.  Instead we use a system where we either build a serial or a parallel package depending on what module files are loaded.  So we strip out all of the mpi conditionals and instead have sections like:
 
 <pre>
-%if !0%{?_with_mpi}
+%if %{?altcc_with_mpi}
 # Serial build
 %configure --enable-extra-example-tests
 %else
