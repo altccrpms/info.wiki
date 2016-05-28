@@ -32,12 +32,12 @@ Name: %{shortname}%{?altcc_pkg_suffix}
 * To each sub-package, add:
 <pre>
 %package devel
-{?altcc:%altcc_provide devel}
+%{?altcc:%altcc_provide devel}
 </pre>
 If the package name is given with -n, use:
 <pre>
 %package -n WRF%{?altcc_pkg_suffix}
-{?altcc:%altcc_provide -n WRF}
+%{?altcc:%altcc_provide -n WRF}
 </pre>
 * Setup macro needs shortname-version:
 <pre>
@@ -56,7 +56,6 @@ Source2:    %{shortname}.module.in
 </pre>
 
 * In %install:
-
 <pre>
 %{?altcc:%altcc_writemodule %SOURCE2}
 </pre>
