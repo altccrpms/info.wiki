@@ -16,7 +16,7 @@ fedpkg prep
 <pre>
 %global shortname hdf5
 %global ver 1.8.17
-%{?altcc_init:altcc_init -n %{shortname} -v %{ver}}
+%{?altcc_init:%altcc_init -n %{shortname} -v %{ver}}
 </pre>
 This initializes the altcc macros and attempts to allow for a single spec to be used for both normal compilation and altcc builds.
 * Add %{?altcc_pkg_suffix} to Name, and any BuildRequires/Requires for other altcc package names.
