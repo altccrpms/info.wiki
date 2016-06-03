@@ -25,7 +25,7 @@ Name: %{shortname}%{?altcc_pkg_suffix}
 </pre>
 * Drop BR on gcc-* for non-altcc builds, if desired:
 <pre>
-%{!?altcc:BuildRequires: gcc-fortran}
+%{!?altcc:BuildRequires: gcc-gfortran}
 </pre>
 * To the main package that contains the environment modules, add:
 <pre>
