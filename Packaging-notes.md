@@ -16,6 +16,10 @@ fedpkg prep
 <pre>
 %global shortname hdf5
 %global ver 1.8.17
+%?altcc_init
+</pre>
+If you do not use "shortname" and "ver" for your macro names, you can set them explicitly with the -n and -v options, e.g.:
+<pre>
 %{?altcc_init:%altcc_init -n %{shortname} -v %{ver}}
 </pre>
 This initializes the altcc macros and attempts to allow for a single spec to be used for both normal compilation and altcc builds.
