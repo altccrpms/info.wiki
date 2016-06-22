@@ -45,7 +45,7 @@ git checkout git://github.com/altccrpms/openmpi.git
 <pre>
 spectool -g *spec
 </pre>
-or edit the "Name:" filed of the spec file back to normal and do:
+or to download from the Fedora lookaside cache:
 <pre>
 fedpkg sources
 </pre>
@@ -55,5 +55,5 @@ module load intel openmpi
 </pre>
 * Build with fedpkg and specifying the distro, e.g.:
 <pre>
-fedpkg --dist el6 build
+fedpkg --dist el7 local
 </pre>
