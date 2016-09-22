@@ -76,6 +76,8 @@ Source2:    %{shortname}.module.in
 %{?altcc:%altcc_files %{_bindir} %{_libdir} %{_mandir} %{_mandir}/man1}
 </pre>
 We add an item for each different directory installed into.  Add a "-m" option to the package that contains the module file.  This is generally the main package unless there is a -libs sub-package.
+* To handle %doc, add -d to %altcc_files and add %?altcc_doc to %install
+* To handle %license, add -l to %altcc_files and add %?altcc_license to %install
 
 # MPI Packages
 The big change from Fedora is with MPI packages.  Fedora uses its own module layout for parallel building and install of MPI packages.  Instead we use a system where we either build a serial or a parallel package depending on what module files are loaded.  So we strip out all of the mpi conditionals and instead have sections like:
