@@ -23,9 +23,13 @@ If you do not use "shortname" and "ver" for your macro names, you can set them e
 %{?altcc_init:%altcc_init -n %{shortname} -v %{ver}}
 </pre>
 This initializes the altcc macros and attempts to allow for a single spec to be used for both normal compilation and altcc builds.
-* Add %{?altcc_pkg_suffix} to Name, and any BuildRequires/Requires for other altcc package names.
+* Add %{?altcc_pkg_suffix} to Name:
 <pre>
 Name: %{shortname}%{?altcc_pkg_suffix}
+</pre>
+* Add %{?altcc_dep_suffix} to any BuildRequires/Requires for other altcc package names, e.g.:
+<pre>
+BuildRequires:  hdf5%{?altcc_dep_suffix}-devel
 </pre>
 * Drop BR on gcc-* for non-altcc builds, if desired:
 <pre>
