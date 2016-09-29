@@ -23,9 +23,10 @@ If you do not use "shortname" and "ver" for your macro names, you can set them e
 %{?altcc_init:%altcc_init -n %{shortname} -v %{ver}}
 </pre>
 This initializes the altcc macros and attempts to allow for a single spec to be used for both normal compilation and altcc builds.
-* Add %{?altcc_pkg_suffix} to Name:
+* Add %{?altcc_pkg_suffix} to Name, and use %{ver} for Version:
 <pre>
-Name: %{shortname}%{?altcc_pkg_suffix}
+Name:    %{shortname}%{?altcc_pkg_suffix}
+Version: %{ver}
 </pre>
 * Add %{?altcc_dep_suffix} to any BuildRequires/Requires for other altcc package names, e.g.:
 <pre>
