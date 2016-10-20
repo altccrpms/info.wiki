@@ -74,9 +74,9 @@ Source2:    %{shortname}.module.in
 
 * %files:
 <pre>
-%{?altcc:%altcc_files %{_bindir} %{_libdir} %{_mandir} %{_mandir}/man1}
+%{?altcc:%altcc_files %{_bindir} %{_libdir} %{_mandir}/man1}
 </pre>
-We add an item for each different directory installed into.  Add a "-m" option to the package that contains the module file.  This is generally the main package unless there is a -libs sub-package.
+We add an item for each different leaf directory installed into.  Parent directories are automatically owned as well.  Add a "-m" option to the package that contains the module file.  This is generally the main package unless there is a -libs sub-package.
 * To handle %doc, add -d to %altcc_files and add %?altcc_doc to %install
 * To handle %license, add -l to %altcc_files and add %?altcc_license to %install
 
